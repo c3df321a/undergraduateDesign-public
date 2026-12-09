@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="qut.behindend.serve.mapper.UserMapper">
+    <update id="update" parameterType="qut.behindend.pojo.entity.User">
+        update sys_user
+        <set>
+            <if test="username != null">username = #{username},</if>
+            <if test="password != null">password = #{password},</if>
+            <if test="updateTime != null">update_Time = #{updateTime},</if>
+            <if test="status != null">status = #{status},</if>
+        </set>
+        where id = #{id};
+    </update>
+    <select id="pageQuery" resultType="qut.behindend.pojo.entity.User">
+        select id, username, role, status, create_time, update_time from sys_user
+        <where>
+            <if test="username!=null and username!='' ">
+                username like concat ('%',#{username} '%')
+            </if>
+        </where>
+        order by create_time desc
+    </select>
+</mapper>

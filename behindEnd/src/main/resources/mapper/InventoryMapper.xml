@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="qut.behindend.serve.mapper.InventoryMapper">
+    <update id="Update">
+        update pill_detection_db.pill_inventory
+        <set>
+            <if test="pillName != null">pill_name = #{pillName},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="stockNum != null">stock_num = #{stockNum},</if>
+        </set>
+        where id = #{id}
+    </update>
+
+
+    <select id="selectByPage" resultType="qut.behindend.pojo.VO.InventoryVO">
+        select  *  from pill_detection_db.pill_inventory
+        <where>
+            <if test="pillName != null">
+                and pill_inventory.pill_name like concat('%',#{pillName},'%')
+            </if>
+        </where>
+        order by pill_inventory.create_time desc
+    </select>
+</mapper>
